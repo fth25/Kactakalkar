@@ -1327,10 +1327,13 @@ app.get('/api/populer/:tarih', async (c) => {
   if (cached) return c.json(cached);
   const edgeCached = await edgeCacheGet(key);
   if (edgeCached) { cacheSet(key, edgeCached, 15 * 60 * 1000); return c.json(edgeCached); }
-  const relayli = await relayJson({ tip: 'populer', tarih: t, limit });
+  const env = c.env || {};
+  const relayli = await relayJson(env, { tip: 'populer', tarih: t, limit });
   if (relayli) { cacheSet(key, relayli, 15 * 60 * 1000); await edgeCacheSet(key, relayli, 900); return c.json(relayli); }
   const d = await iett.getJson(iett.BASE_IBB360, 'GetIettYolculukHat_json', { Tarih: t }, IBB_AGIR_TIMEOUT_MS);
-  if (d == null) return c.json({ error: 'Yolcu popülerlik verisi şu anda alınamıyor.' }, 503);
+  if (d == null) {
+    return c.json({ tarih: t, toplamYolculuk: 0, hatSayisi: 0, hatlar: [], uyarı: 'Yolcu popülerlik verisi şu anda kaynaklardan alınamıyor.' });
+  }
   const rows = Array.isArray(d) ? d : [d];
   const map = {};
   let toplam = 0;
