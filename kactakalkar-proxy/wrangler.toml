@@ -1,3 +1,7 @@
 ﻿name = "kactakalkar-proxy"
 main = "index.js"
-compatibility_date = "2024-09-23"
+compatibility_date = "2026-11-09"
+workers_dev = true
+
+[observability]
+enabled = true

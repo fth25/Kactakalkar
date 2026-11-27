@@ -1,15 +1,21 @@
 {
-  "name": "kactakalkar",
+  "id": "/?kaynak=pwa",
+  "name": "kactakalkar · İstanbul Canlı Ulaşım",
   "short_name": "kactakalkar",
-  "description": "İstanbul toplu taşıma için canlı veri, rota planlayıcı, sefer saatleri ve duraklar",
-  "start_url": "/",
+  "description": "İstanbul toplu taşıması için canlı araç konumu, durak varışları, hat ve sefer bilgisi. Bağımsız açık kaynak proje.",
+  "start_url": "/?kaynak=pwa",
   "scope": "/",
   "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait",
   "background_color": "#0a0d14",
   "theme_color": "#0a0d14",
   "lang": "tr",
   "dir": "ltr",
   "categories": ["travel", "navigation", "utilities"],
+  "prefer_related_applications": false,
+  "launch_handler": { "client_mode": ["navigate-existing", "auto"] },
+  "handle_links": "preferred",
   "icons": [
     {
       "src": "/icon.svg",
@@ -25,13 +31,6 @@
     }
   ],
   "shortcuts": [
-    {
-      "name": "Rota Oluştur",
-      "short_name": "Rota",
-      "description": "Nereden nereye gideceğinizi planlayın",
-      "url": "/?tab=rota",
-      "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml" }]
-    },
     {
       "name": "Durak Sorgula",
       "short_name": "Durak",
@@ -51,6 +50,13 @@
       "short_name": "Filo",
       "description": "Hattaki aktif araçları haritada görün",
       "url": "/?tab=filo",
+      "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+    },
+    {
+      "name": "Popüler Hatlar",
+      "short_name": "Popüler",
+      "description": "Günün en çok kullanılan hatları",
+      "url": "/?tab=populer",
       "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml" }]
     }
   ]

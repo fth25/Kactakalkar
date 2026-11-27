@@ -8,22 +8,41 @@
 <meta name="description" content="İstanbul toplu taşıması için canlı veri, rota planlayıcı, sefer saatleri, duraklar ve yapay zeka destekli ulaşım uygulaması." />
 <meta name="author" content="kactakalkar" />
 <meta property="og:type" content="website" />
-<meta property="og:url" content="https://kactakalkar.pages.dev/" />
-<meta property="og:title" content="kactakalkar — İstanbul Canlı Ulaşım" />
-<meta property="og:description" content="İstanbul toplu taşıması için canlı veri, rota planlayıcı, sefer saatleri ve duraklar." />
-<meta property="og:image" content="https://kactakalkar.pages.dev/og-image.png" />
+<meta property="og:url" content="https://kactakalkar.fth25.workers.dev/" />
+<meta property="og:title" content="kactakalkar · İstanbul Canlı Ulaşım" />
+<meta property="og:description" content="Durağa yaklaşan otobüsler, hat ve sefer saatleri, canlı araç konumu. Bağımsız, açık kaynak İstanbul ulaşım uygulaması." />
+<meta property="og:image" content="https://kactakalkar.fth25.workers.dev/og-image.png" />
+<meta property="og:image:secure_url" content="https://kactakalkar.fth25.workers.dev/og-image.png" />
+<meta property="og:image:type" content="image/png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="kactakalkar Uygulama Görseli" />
+<meta property="og:image:alt" content="kactakalkar — İstanbul için canlı toplu taşıma" />
 <meta property="og:site_name" content="kactakalkar" />
 <meta property="og:locale" content="tr_TR" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:site" content="@kactakalkar" />
 <meta name="twitter:creator" content="@kactakalkar" />
-<meta name="twitter:url" content="https://kactakalkar.pages.dev/" />
-<meta name="twitter:title" content="kactakalkar — İstanbul Canlı Ulaşım" />
-<meta name="twitter:description" content="İstanbul toplu taşıması için canlı veri, rota planlayıcı, sefer saatleri ve duraklar." />
-<meta name="twitter:image" content="https://kactakalkar.pages.dev/og-image.png" />
+<meta name="twitter:url" content="https://kactakalkar.fth25.workers.dev/" />
+<meta name="twitter:title" content="kactakalkar · İstanbul Canlı Ulaşım" />
+<meta name="twitter:description" content="Durağa yaklaşan otobüsler, hat ve sefer saatleri, canlı araç konumu." />
+<meta name="twitter:image" content="https://kactakalkar.fth25.workers.dev/og-image.png" />
+<meta name="twitter:image:alt" content="kactakalkar — İstanbul için canlı toplu taşıma" />
+<meta name="format-detection" content="telephone=no" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "kactakalkar",
+  "url": "https://kactakalkar.fth25.workers.dev/",
+  "image": "https://kactakalkar.fth25.workers.dev/og-image.png",
+  "description": "İstanbul toplu taşıması için durak varışları, hat ve sefer saatleri, canlı araç konumu. Bağımsız açık kaynak proje; İETT/İBB resmî hizmeti değildir.",
+  "applicationCategory": "TravelApplication",
+  "operatingSystem": "Web",
+  "inLanguage": "tr-TR",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "TRY" },
+  "author": { "@type": "Person", "name": "fth25", "url": "https://github.com/fth25" }
+}
+</script>
 <meta name="apple-mobile-web-app-title" content="kactakalkar" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -32,7 +51,7 @@
 <link rel="icon" type="image/svg+xml" href="icon.svg" />
 <link rel="apple-touch-icon" href="icon.svg" />
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-<link rel="stylesheet" href="style.css?v=25" />
+<link rel="stylesheet" href="style.css?v=26" />
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://unpkg.com/leaflet-polylinedecorator@1.6.0/dist/leaflet.polylineDecorator.js"></script>
 <script>
@@ -51,8 +70,8 @@
   <button class="btn-geri" id="geriBtn" title="Geri">
     <span>←</span> Geri
   </button>
-  <div class="sayfa-baslik" id="sayfaBaslik">—</div>
-  <div class="brand" id="brandLogo" style="cursor: pointer;" title="Ana Sayfaya Dön">
+  <div class="sayfa-baslik" id="sayfaBaslik"></div>
+  <div class="brand" id="brandLogo" role="button" tabindex="0" aria-label="Ana menüyü göster" title="Ana Menüyü Göster" style="cursor: pointer;">
     <div class="logo">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
         <rect x="3" y="4" width="18" height="13" rx="2"/>
@@ -80,7 +99,6 @@
       <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
     </svg>
   </button>
-  <div class="clock" id="clock"></div>
 </header>
 
 <section id="home-screen">
@@ -207,7 +225,7 @@
       </div>
       <div class="arrow">→</div>
       <h3>Günlük En Çok Kullanılan Hatlar</h3>
-      <p>Seçili günün en çok kullanılan hatları — top 50.</p>
+      <p>Seçili günün en çok kullanılan 50 hattı.</p>
     </div>
   </div>
 </section>
@@ -215,6 +233,7 @@
 <main id="icerik" class="gizli">
   
   <section id="tab-yolculuk" class="gizli">
+    <div id="yolculukGecmis"></div>
     <div class="menu-grid" style="margin-top: 10px;">
       <div class="menu-card" data-git="yakin">
         <div class="ic" style="background: linear-gradient(135deg, #16a34a, #4ea1ff);">
@@ -333,6 +352,7 @@
       <label>Tarih:</label>
       <input id="arsivTarih" type="date" />
       <input id="arsivHat" type="text" placeholder="Hat (opsiyonel)" style="max-width:180px;flex:0" />
+      <input id="arsivArac" type="text" placeholder="Araç Kapı Kodu (Örn: C-358)" style="max-width:220px;flex:0" />
       <button id="arsivBtn">Getir</button>
     </div>
     <div class="row" style="gap:6px">
@@ -396,6 +416,8 @@
       <a href="/privacy.html">Gizlilik Politikası</a>
       <span class="footer-ayrac">·</span>
       <a href="/terms.html">Kullanım Koşulları</a>
+      <span class="footer-ayrac">·</span>
+      <a href="#" id="onbellekTemizle">Önbelleği temizle</a>
     </div>
   </div>
 </footer>
@@ -437,7 +459,8 @@
   </div>
 </nav>
 
-<script src="app.js?v=107"></script>
+<script src="dev.js?v=4"></script>
+<script src="app.js?v=111"></script>
 <script>
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {

@@ -65,6 +65,7 @@ header.topbar {
   transition: background-color .2s, border-color .2s;
 }
 .brand { display:flex; align-items:center; gap:10px; font-weight:700; font-size:15px; letter-spacing:.02em; }
+.brand:focus-visible { outline:2px solid var(--accent); outline-offset:4px; border-radius:4px; }
 .brand .logo {
   width:30px; height:30px; border-radius:8px;
   background:linear-gradient(135deg,var(--accent),var(--accent2));
@@ -886,6 +887,21 @@ html[data-theme="light"] .ai-chat { background: rgba(241,244,249,.5); }
 .modal-bolum { margin-bottom: 22px; }
 .modal-bolum:last-of-type { margin-bottom: 12px; }
 
+.duyuru-detay-modal { max-height: 85vh; }
+.duyuru-detay-baslik h2 { margin: 0; font-size: 16px; }
+.duyuru-detay-tarih { padding: 0 22px 14px; }
+.duyuru-detay-metin {
+  overflow-y: auto;
+  white-space: pre-wrap;
+  line-height: 1.65;
+  padding: 0 22px 20px;
+}
+.duyuru-detay-kaynak {
+  margin: 0 22px 18px;
+  color: var(--accent);
+  font-size: 12px;
+}
+
 .modal-bolum-baslik {
   font-size: 12px;
   font-weight: 700;
@@ -1273,6 +1289,16 @@ html[data-theme="dark"] .leaflet-control-attribution a { color: var(--accent) !i
   white-space: pre-wrap;
   word-break: break-word;
 }
+.duyuru-detay-buton {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--fg);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.duyuru-detay-buton:hover { color: var(--accent); text-decoration: underline; }
 
 .pwa-banner {
   position: fixed;
@@ -1959,3 +1985,61 @@ nav.bottom-nav {
   align-items: stretch !important;
   box-shadow: var(--shadow-nav) !important;
 }
+/* ==== kactakalkar · 2026 iyileştirmeleri ==== */
+
+/* Metin seçimi / imleç işareti kapanır (yalnızca giriş alanlarında açık) */
+html, body {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+input, textarea, select, [contenteditable="true"] {
+  -webkit-user-select: text;
+  user-select: text;
+}
+::selection { background: rgba(78, 161, 255, .26); }
+
+/* Kilitli (yakında) özellik kartı */
+.menu-card.kilitli {
+  opacity: .55;
+  cursor: not-allowed;
+  position: relative;
+}
+.menu-card.kilitli::after {
+  content: "Çok yakında!";
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  padding: 4px 8px;
+  border-radius: 999px;
+  color: #c9bdff;
+  background: rgba(124, 92, 255, .18);
+  border: 1px solid rgba(124, 92, 255, .38);
+}
+.menu-card.kilitli * { pointer-events: none; }
+
+/* Hat arama listesi: daha modern görünüm */
+#hatDropdown {
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, .16) transparent;
+}
+#hatDropdown::-webkit-scrollbar { width: 8px; }
+#hatDropdown::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, .16);
+  border-radius: 8px;
+}
+#hatDropdown .dd-item {
+  border-radius: 10px;
+  transition: background .12s ease, transform .12s ease;
+}
+#hatDropdown .dd-item:hover { background: rgba(78, 161, 255, .10) !important; }
+#hatDropdown .dd-item:active { transform: scale(.995); }
+
+/* Alt bar yalnızca bir kart/sekmeye girildiğinde görünür */
+body:has(#home-screen:not(.gizli)) #bottomNav { display: none !important; }

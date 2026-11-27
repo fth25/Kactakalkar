@@ -1,0 +1,9 @@
+services:
+  kactakalkar:
+    build: .
+    container_name: kactakalkar-app
+    ports:
+      - "80:3000"
+    restart: unless-stopped
+    environment:
+      - PORT=3000

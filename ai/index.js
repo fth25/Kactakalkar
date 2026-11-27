@@ -195,8 +195,6 @@ async function _cevapAracGorev(kod, iett) {
     `\n\n📍 Haritada: https://www.google.com/maps?q=${arac.Enlem},${arac.Boylam}`;
 }
 
-
-
 async function _cevapDurakBilgi(dk) {
   const d = bilgi.durakGetir(dk);
   if (!d) return `**${dk}** kodlu bir durak bulunamadı.`;
@@ -239,6 +237,41 @@ async function _cevapPopuler(tarih, iett) {
     satirlar.join('\n');
 }
 
+function _cevapRota() {
+  return [
+    '🗺️ **Rota Oluştur çok yakında** hizmete girecek.',
+    '',
+    'Şimdilik şunları yapabilirim:',
+    '• **Durak sorgusu** — "209081 durağına ne geliyor?"',
+    '• **Hat sorgusu** — "KM11 kaçta kalkıyor?"',
+    '• **Canlı araç** — "C-358 nerede?"',
+    '• **Duyurular** — "bugün duyuru var mı?"'
+  ].join('\n');
+}
+
+function _cevapUcret() {
+  return [
+    '💳 **Ücret tarifesi İBB/İETT tarafından belirlenir**, uygulama bunu canlı çekmiyor — bu yüzden kesin tutar söylemiyorum (yanlış bilgi vermek istemem).',
+    '',
+    'Güncel tutarlar ve indirimli tarifeler için:',
+    '• İETT ücret tarifesi → https://iett.istanbul',
+    '• İstanbulkart bakiye/tarife → https://istanbulkart.istanbul',
+    '',
+    'İstersen hat veya durak sorabilirsin; onlarda canlı veri verebilirim.'
+  ].join('\n');
+}
+
+function _cevapAktarma() {
+  return [
+    '🔁 **Aktarma**, tek ücretle kısa süre içinde başka bir araca binmektir (İstanbulkart ile belirli süre içinde indirimli/ücretsiz).',
+    '',
+    '• Aktarma süresi ve indirimi İBB tarifesine göre değişir → https://istanbulkart.istanbul',
+    '• Hangi hattın nereye gittiğini sorabilirsin: "KM11 güzergahı", "133Ü durakları"',
+    '',
+    'Not: Aktarma planlayan **Rota Oluştur** özelliği çok yakında eklenecek.'
+  ].join('\n');
+}
+
 function _cevapYardim() {
   return 'Sana şu konularda yardımcı olabilirim:\n\n' +
     '🚌 **Hat bilgisi** — "KM11 nereden nereye gidiyor?"\n' +
@@ -279,7 +312,7 @@ async function aiCevap(messages, iett) {
       case 'arac_gorev':
         if (!arac) return 'Hangi aracın görevlerini sormak istiyorsun? Örnek: "C-358 hangi seferleri yapacak?"';
         return await _cevapAracGorev(arac, iett);
-      case 'hat_sefer': SadJohnshermish
+      case 'hat_sefer':
         if (!hk) return 'Hangi hat? Örnek: "KM11 kaçta kalkıyor?"';
         return await _cevapHatSefer(hk, iett);
       case 'hat_bilgi':
@@ -301,6 +334,12 @@ async function aiCevap(messages, iett) {
         return await _cevapDuyurular(iett);
       case 'populer':
         return await _cevapPopuler(tarih || _bugunYmd(), iett);
+      case 'rota':
+        return _cevapRota();
+      case 'ucret':
+        return _cevapUcret();
+      case 'aktarma':
+        return _cevapAktarma();
       case 'yardim':
         return _cevapYardim();
       default: {

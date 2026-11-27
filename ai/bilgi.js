@@ -26,13 +26,15 @@ function _tokenize(s) {
   return _norm(s).split(/\s+/).filter(Boolean);
 }
 
-async function hazirla(iett) {
-  if (_hatlar && _duraklar && _durakToken) {
+async function hazirla(iett, { skipIbb = false } = {}) {
+  if (_hatlar && _duraklar?.size && _durakToken) {
     return { hat: _hatlar.size, durak: _duraklar.size };
   }
 
   if (!_hatlar) {
-    const d = await iett.getJson(iett.BASE_HAT_DURAK, 'GetHat_json', { HatKodu: '' }, { quiet: true });
+    const d = skipIbb
+      ? await iett._tumHatlar(true)
+      : await iett.getJson(iett.BASE_HAT_DURAK, 'GetHat_json', { HatKodu: '' }, { quiet: true });
     const rows = Array.isArray(d) ? d : (d ? [d] : []);
     const hatRaw = rows.map(r => ({
       kod: String(r.SHATKODU || '').trim().toUpperCase(),
@@ -44,12 +46,17 @@ async function hazirla(iett) {
     _hatlar = new Map(hatRaw.map(h => [h.kod, h]));
   }
 
-  if (!_duraklar) {
-    let d = await iett.getJson(iett.BASE_HAT_DURAK, 'GetDurak_json', {}, { quiet: true });
-    let rows = Array.isArray(d) ? d : (d ? [d] : []);
-    if (!rows.length) {
-      d = await iett.getJson(iett.BASE_HAT_DURAK, 'GetDurak_json', { DurakKodu: '' }, { quiet: true });
+  if (!_duraklar || (!_duraklar.size && skipIbb)) {
+    let rows;
+    if (skipIbb) {
+      rows = await iett._tumDuraklariYukle(true);
+    } else {
+      let d = await iett.getJson(iett.BASE_HAT_DURAK, 'GetDurak_json', {}, { quiet: true });
       rows = Array.isArray(d) ? d : (d ? [d] : []);
+      if (!rows.length) {
+        d = await iett.getJson(iett.BASE_HAT_DURAK, 'GetDurak_json', { DurakKodu: '' }, { quiet: true });
+        rows = Array.isArray(d) ? d : (d ? [d] : []);
+      }
     }
     const durakRaw = rows.map(r => ({
       kod: String(r.SDURAKKODU || r.sDurakKodu || '').trim(),
@@ -60,7 +67,7 @@ async function hazirla(iett) {
     _duraklar = new Map(durakRaw.map(x => [x.kod, x]));
   }
 
-  if (!_durakToken) {
+  if (!_durakToken || (!_durakToken.size && _duraklar.size)) {
     const t = {};
     for (const d of _duraklar.values()) {
       const toks = new Set(_tokenize(d.ad));

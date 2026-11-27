@@ -29,6 +29,28 @@ An **independent**, **open-source**, and **AI-powered** live transit application
 - Node.js (v18 or higher)
 - npm
 
+### Local çalışma
+
+Uygulamayı `npm run web` ile yerelde çalıştırabilirsiniz. IETT/IBB veri
+istekleri bu durumda doğrudan bilgisayarınızdan yapılır; ek proxy kurulumu
+gerekmez.
+
+### Cloudflare Workers yayını
+
+Node.js 22 veya üzeri ve Cloudflare Wrangler kimlik doğrulaması gerekir.
+Repo kökünde `npx wrangler deploy` komutuyla yayınlayın. Canlı adres:
+https://kactakalkar.fth25.workers.dev
+
+Worker, İBB SOAP servisine erişilemediğinde hat ve sefer bilgileri için İETT
+uç noktalarına; durak kataloğu ve yakındaki durak araması için İBB Açık Veri
+Portalındaki resmî GeoJSON’dan oluşturulan kompakt `data/iett-stops.json`
+anlık görüntüsüne; eksik hat adları için resmî GTFS verisinden oluşturulan
+`data/iett-routes.json` kataloğuna; duyurular için İETT duyuru sayfasına düşer.
+Durak varışları ve canlı filo Rednexie kaynağını kullanır. Geçmiş seferler ve
+yolcu popülerliği İBB360 üzerinden Worker çıkış allowlist'iyle sorgulanır;
+kaynak yanıt vermezse uygulama boş sonuç göstermek yerine açık bir 503 hatası
+döndürür.
+
 ### 1. Clone the Project
 ```bash
 git clone https://github.com/fth25/kactakalkar.git

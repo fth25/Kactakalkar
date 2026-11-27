@@ -4,9 +4,9 @@
   "description": "İETT Genel Panel — CLI + Web",
   "main": "dashboard.js",
   "type": "commonjs",
-    "scripts": {
+  "scripts": {
     "start": "node dashboard.js",
-    "web": "node server.js"
+    "web": "node node-server.js"
   },
   "dependencies": {
     "@hono/node-server": "^2.1.5",
@@ -25,10 +25,10 @@
     "node": ">=18"
   },
   "devDependencies": {
-    "wrangler": "^4.156.2"
+    "wrangler": "^4.168.0"
   },
   "allowScripts": {
     "esbuild@0.28.2": true,
-    "workerd@1.20261023.1": true
+    "workerd@1.20261123.1": true
   }
 }

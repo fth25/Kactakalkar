@@ -49,7 +49,7 @@
   <div class="legal-hero">
     <div class="legal-badge">KVKK & GDPR Uyumlu</div>
     <h1>Gizlilik Politikası</h1>
-    <div class="meta">Son güncelleme: 2 Kasım 2026 · Yürürlük tarihi: 2 Kasım 2026</div>
+    <div class="meta">Son güncelleme: 26 Kasım 2026 · Yürürlük tarihi: 26 Kasım 2026</div>
   </div>
 
   <div class="legal-lang-tabs">
@@ -66,6 +66,30 @@
 
     <div class="legal-notice">
       <p><strong>Kısa özet:</strong> kactakalkar <strong>hiçbir kişisel veri toplamaz, saklamaz, satmaz veya üçüncü taraflarla paylaşmaz</strong>. Tüm veriler tarayıcınızda (localStorage) kalır.</p>
+    </div>
+
+    <div class="legal-notice">
+      <p><strong>Sürüm 2.0 — Son güncelleme: 26 Kasım 2026.</strong> Bu sürümde IP tabanlı anonim hız sınırı, sunucu günlükleri ve üçüncü taraf servisler (Cloudflare, iettnext/Rednexie, İBB) açıkça belirtilmiştir.</p>
+    </div>
+
+    <h2>1.A Veri İşlemenin Güncel Özeti</h2>
+    <p><strong>Hesap yok, çerez yok, reklam yok.</strong> Uygulamayı kullanmak için kayıt olmanız gerekmez; kimliğinizi belirleyen bir profil oluşturulmaz.</p>
+    <ul>
+      <li><strong>Sunucu günlükleri:</strong> Kötüye kullanımı engellemek için isteklerin IP adresi (son hanesi maskelenerek), HTTP yöntemi, istenen yol ve zaman damgası kaydedilir. Bu kayıtlar <strong>en fazla 7 gün</strong> tutulur, reklam veya profilleme için kullanılmaz.</li>
+      <li><strong>Hız sınırı:</strong> Tüm API uçlarında IP başına dakikada <strong>120</strong>, yapay zekâ asistanında dakikada <strong>10</strong> istek sınırı vardır. Sınır aşılırsa isteğiniz <code>429</code> ile reddedilir; bu sayaç yalnızca bellekte tutulur.</li>
+      <li><strong>Konum:</strong> Yalnızca "Yakınımdaki Duraklar" özelliğini kullandığınızda tarayıcıdan alınır, sunucuya mesafe hesabı için gönderilir, <strong>saklanmaz</strong>.</li>
+      <li><strong>Cihazda saklananlar:</strong> Tema tercihi, favori hat/durak listesi ve son aramalar <code>localStorage</code> içinde yalnızca cihazınızda tutulur.</li>
+    </ul>
+
+    <h2>1.B Üçüncü Taraf Servisler</h2>
+    <table class="legal-table">
+      <tr><th>Servis</th><th>Amaç</th><th>Aktarılan veri</th></tr>
+      <tr><td>Cloudflare</td><td>Barındırma, CDN, DDoS koruması</td><td>İstek meta verisi (IP dahil)</td></tr>
+      <tr><td>iettnext / Rednexie</td><td>Durağa yaklaşan araç verisi</td><td>Yalnızca durak kodu</td></tr>
+      <tr><td>İBB / İETT açık verisi</td><td>Hat, sefer, durak, duyuru verisi</td><td>Hat/durak kodu</td></tr>
+    </table>
+    <div class="legal-notice danger">
+      <p>Uygulama bağımsız bir açık kaynak projedir; <strong>İETT/İBB resmî hizmeti değildir</strong> ve verilerin doğruluğunu garanti etmez.</p>
     </div>
 
     <h2>1. Veri Sorumlusu</h2>
