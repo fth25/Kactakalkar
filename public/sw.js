@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'kactakalkar-71';
+const CACHE_VERSION = 'kactakalkar-72';
 const STATIC_CACHE  = `${CACHE_VERSION}-static`;
 const API_CACHE     = `${CACHE_VERSION}-api`;
 

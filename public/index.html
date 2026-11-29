@@ -51,7 +51,7 @@
 <link rel="icon" type="image/svg+xml" href="icon.svg" />
 <link rel="apple-touch-icon" href="icon.svg" />
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-<link rel="stylesheet" href="style.css?v=26" />
+<link rel="stylesheet" href="style.css?v=28" />
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://unpkg.com/leaflet-polylinedecorator@1.6.0/dist/leaflet.polylineDecorator.js"></script>
 <script>
@@ -99,17 +99,34 @@
       <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
     </svg>
   </button>
+  <button class="tema-btn ayar-btn" id="ayarBtn" title="Ayarlar" aria-label="Ayarlar">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-1.8 1.8-.06-.06a1.7 1.7 0 0 0-1.88-.34 1.7 1.7 0 0 0-1.03 1.56V20h-2.55v-.1a1.7 1.7 0 0 0-1.03-1.56 1.7 1.7 0 0 0-1.88.34l-.06.06-1.8-1.8.06-.06A1.7 1.7 0 0 0 8.1 15a1.7 1.7 0 0 0-1.56-1.03H6.4v-2.55h.14A1.7 1.7 0 0 0 8.1 10.4a1.7 1.7 0 0 0-.34-1.88L7.7 8.46l1.8-1.8.06.06a1.7 1.7 0 0 0 1.88.34 1.7 1.7 0 0 0 1.03-1.56V5.4h2.55v.1a1.7 1.7 0 0 0 1.03 1.56 1.7 1.7 0 0 0 1.88-.34l.06-.06 1.8 1.8-.06.06a1.7 1.7 0 0 0-.34 1.88 1.7 1.7 0 0 0 1.56 1.03h.1v2.55h-.1A1.7 1.7 0 0 0 19.4 15z"/>
+    </svg>
+  </button>
 </header>
 
 <section id="home-screen">
   <div class="hero">
     <h1>kactakalkar</h1>
+    <div id="selamMesaji" class="selam-mesaji">İstanbul’da yolun açık olsun.</div>
+    <div class="mobil-hero-copy" aria-hidden="true">
+      <h2>Yolculuk nereye?</h2>
+    </div>
     <div class="typewriter-container">
       <span id="typewriterText" class="typewriter-text"></span>
       <span class="typewriter-cursor"></span>
     </div>
     <p>Benzersiz, Hızlı, Güvenilir Ve Yapay Zeka Destekli Ulaşım Uygulaması</p>
   </div>
+
+  <section class="gun-ozeti" aria-labelledby="gunOzetiBaslik">
+    <div class="gun-ozeti-baslik"><div><span class="eyebrow">İSTANBUL</span><h2 id="gunOzetiBaslik">Trafik durumu</h2></div><span id="trafikGuncelleme" class="ozet-zaman">yükleniyor</span></div>
+    <div class="trafik-grid trafik-yakalar" id="trafikOzeti">
+      <div class="trafik-metric trafik-bolge"><span>Anadolu yakası</span><strong id="trafikAnadolu">—%</strong><small id="trafikAnadoluDurum">Trafik verisi alınıyor</small></div>
+      <div class="trafik-metric trafik-bolge"><span>Avrupa yakası</span><strong id="trafikAvrupa">—%</strong><small id="trafikAvrupaDurum">Trafik verisi alınıyor</small></div>
+    </div>
+  </section>
 
   <div class="menu-grid" id="menuGrid">
     <div class="menu-card" data-git="yakin">
@@ -417,10 +434,26 @@
       <span class="footer-ayrac">·</span>
       <a href="/terms.html">Kullanım Koşulları</a>
       <span class="footer-ayrac">·</span>
+      <a href="/KactaKalkar-Flutter.apk" download>Android APK</a>
+      <span class="footer-ayrac">·</span>
       <a href="#" id="onbellekTemizle">Önbelleği temizle</a>
     </div>
   </div>
 </footer>
+
+<div class="ayar-arka gizli" id="ayarPanel" role="dialog" aria-modal="true" aria-labelledby="ayarBaslik">
+  <div class="ayar-kutu">
+    <div class="ayar-baslik"><div><span class="eyebrow">KACTAKALKAR</span><h2 id="ayarBaslik">Ayarlar</h2></div><button class="ayar-kapat" id="ayarKapat" aria-label="Ayarları kapat">×</button></div>
+    <div class="ayar-listesi">
+      <a class="ayar-link" href="https://github.com/fth25" target="_blank" rel="noopener noreferrer"><span class="ayar-link-ikon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></span><span><b>GitHub profili</b><small>Açık kaynak projeyi incele</small></span><span>↗</span></a>
+      <button class="ayar-link" id="ayarTema"><span class="ayar-link-ikon">◐</span><span><b>Tema</b><small id="ayarTemaMetni">Aydınlık / karanlık görünüm</small></span><span>›</span></button>
+      <a class="ayar-link" href="privacy.html"><span class="ayar-link-ikon">◇</span><span><b>Gizlilik politikası</b><small>Verilerin nasıl işlendiğini gör</small></span><span>›</span></a>
+      <a class="ayar-link" href="terms.html"><span class="ayar-link-ikon">≡</span><span><b>Kullanım koşulları</b><small>Uygulama koşullarını incele</small></span><span>›</span></a>
+      <a class="ayar-link" href="https://uym.ibb.gov.tr/tyh/" target="_blank" rel="noopener noreferrer"><span class="ayar-link-ikon">↗</span><span><b>Canlı trafik haritası</b><small>İBB yoğunluk haritasını aç</small></span><span>↗</span></a>
+      <a class="ayar-link apk-link" href="/KactaKalkar-Flutter.apk" download><span class="ayar-link-ikon">↓</span><span><b>Android uygulamasını indir</b><small>KaçtaKalkar APK</small></span><span>↓</span></a>
+    </div>
+  </div>
+</div>
 
 <div class="pwa-banner gizli" id="pwaBanner">
   <div class="pwa-banner-ic">
@@ -445,6 +478,14 @@
     <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></span>
     <span>Yolculuk</span>
   </div>
+  <div class="nav-item" data-tab="populer">
+    <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 17 6-6 4 4 7-8"/><path d="M16 7h4v4"/></svg></span>
+    <span>Popüler</span>
+  </div>
+  <div class="nav-item" data-tab="arsiv">
+    <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+    <span>Geçmiş</span>
+  </div>
   <div class="nav-item" data-tab="arac">
     <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="7" width="14" height="12" rx="2"/><path d="M5 13h14"/><circle cx="8" cy="20" r="1.4"/><circle cx="16" cy="20" r="1.4"/></svg></span>
     <span>Araç</span>
@@ -460,7 +501,56 @@
 </nav>
 
 <script src="dev.js?v=4"></script>
-<script src="app.js?v=111"></script>
+<script src="app.js?v=112"></script>
+<script>
+(function () {
+  const qs = (s) => document.querySelector(s);
+  const nativeKabuk = Boolean(window.__kactaNativeApp || new URLSearchParams(location.search).has('native'));
+  // `?native=1` masaüstü testlerinde de kullanılabiliyor; yalnızca dar
+  // WebView'larda mobil kabuğu aç, böylece PC sitesi mobil CSS'e düşmesin.
+  const mobilePwa = Boolean(window.__kactaNativeApp) ||
+    (nativeKabuk && window.innerWidth < 900) ||
+    window.matchMedia('(max-width: 850px)').matches ||
+    window.matchMedia('(display-mode: standalone)').matches;
+  if (mobilePwa) document.documentElement.classList.add('mobile-pwa');
+  const panel = qs('#ayarPanel');
+  const open = () => { panel?.classList.remove('gizli'); document.body.classList.add('ayar-acik'); };
+  const close = () => { panel?.classList.add('gizli'); document.body.classList.remove('ayar-acik'); };
+  qs('#ayarBtn')?.addEventListener('click', open);
+  qs('#ayarKapat')?.addEventListener('click', close);
+  panel?.addEventListener('click', (e) => { if (e.target === panel) close(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+  qs('#ayarTema')?.addEventListener('click', () => qs('#temaBtn')?.click());
+  const hour = new Date().getHours();
+  const greeting = hour >= 5 && hour < 12 ? 'Günaydın! Bugün yolun açık olsun.' : hour < 18 ? 'Tünaydın! Nasıl gidiyor?' : hour < 22 ? 'İyi akşamlar! Yolculuğun rahat geçsin.' : 'İyi geceler! Güvenli yolculuklar.';
+  const greetingEl = qs('#selamMesaji'); if (greetingEl) greetingEl.textContent = greeting;
+  const trafikEtkin = mobilePwa;
+  if (!trafikEtkin) return;
+  const traffic = qs('#trafikOzeti');
+  const trafficFallback = () => {
+    qs('#trafikAnadolu').textContent = '—%';
+    qs('#trafikAvrupa').textContent = '—%';
+    qs('#trafikAnadoluDurum').textContent = 'Canlı veri alınamadı';
+    qs('#trafikAvrupaDurum').textContent = 'Canlı veri alınamadı';
+    qs('#trafikGuncelleme').textContent = 'bağlantı bekleniyor';
+  };
+  const trafficRequest = fetch('https://tkmservices.ibb.gov.tr/web/api/TrafficData/v1/TrafficIndex_Sc1_Cont?ts=' + Date.now(), { cache: 'no-store' })
+    .then(r => r.ok ? r.json() : Promise.reject())
+    .then(data => ({ ok: true, current: { date: new Date().toISOString() }, regions: {
+      anadolu: { index: Number(data.TI_An), label: 'Canlı veri' },
+      avrupa: { index: Number(data.TI_Av), label: 'Canlı veri' }
+    }}));
+  const trafficTimeout = new Promise((_, reject) => setTimeout(() => reject(new Error('traffic timeout')), 4500));
+  Promise.race([trafficRequest, trafficTimeout]).then(data => {
+    if (!data?.ok || data.available === false) { trafficFallback(); return; }
+    const anadolu = Number(data.regions?.anadolu?.index);
+    const avrupa = Number(data.regions?.avrupa?.index);
+    if (Number.isFinite(anadolu)) { qs('#trafikAnadolu').textContent = `%${anadolu}`; qs('#trafikAnadoluDurum').textContent = data.regions.anadolu.label || 'Anadolu yakası'; }
+    if (Number.isFinite(avrupa)) { qs('#trafikAvrupa').textContent = `%${avrupa}`; qs('#trafikAvrupaDurum').textContent = data.regions.avrupa.label || 'Avrupa yakası'; }
+    qs('#trafikGuncelleme').textContent = data.current?.date ? new Date(data.current.date).toLocaleTimeString('tr-TR', {hour:'2-digit', minute:'2-digit'}) + ' itibarıyla' : 'güncel veri';
+  }).catch(() => { if (traffic) traffic.classList.add('trafik-yok'); trafficFallback(); });
+}());
+</script>
 <script>
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {

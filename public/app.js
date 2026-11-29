@@ -309,7 +309,8 @@ function anaSayfaGoster() {
   $('#brandLogo').style.display = 'flex';
   
   const nav = $('#bottomNav');
-  if(nav) nav.style.display = 'none'; 
+  // Web ve Flutter kabuğu aynı tek navbarı kullanır.
+  if (nav) nav.style.display = 'flex';
   
   $$('#bottomNav .nav-item').forEach(n =>
     n.classList.toggle('active', n.dataset.tab === 'home'));
@@ -319,6 +320,11 @@ function anaSayfaGoster() {
 
 function bolumGoster(tab) {
   if (!tab || tab === 'home') return anaSayfaGoster();
+
+  // Popüler ve arşiv yalnızca native mobil kabukta kullanılabilir.
+  const nativeKabuk = Boolean(window.__kactaNativeApp) ||
+    (new URLSearchParams(location.search).has('native') && window.innerWidth < 900);
+  if ((tab === 'populer' || tab === 'arsiv') && !nativeKabuk) return;
 
   if (tab !== 'durak-detay') {
     if (window._durakRefreshTimer) {
@@ -1747,6 +1753,11 @@ async function arsivGetir() {
     const url = `/api/arsiv/${ymd}?hat=${encodeURIComponent(h)}&arac=${encodeURIComponent(a)}`;
     const d = await api(url);
     out.innerHTML = '';
+    if (d.stale) out.append(info('İBB kaynağına şu anda ulaşılamıyor; aynı sorgunun kayıtlı sonucu gösteriliyor.'));
+    if (d.uyarı) {
+      out.append(hata(d.uyarı));
+      return;
+    }
     
     const etiket = { T: 'Tamamlandı', I: 'İptal', A: 'Aktif', B: 'Bekliyor' };
     const stats = el('div', { class: 'stats' });
@@ -1773,7 +1784,7 @@ async function arsivGetir() {
         el('th', { style: 'width:110px' }, 'Durum')
       )));
       const tb = el('tbody');
-      kayitlar.slice(0, 100).forEach(r => tb.append(el('tr', {}, 
+      kayitlar.forEach(r => tb.append(el('tr', {}, 
         el('td', {}, el('b', { style: 'color:var(--accent)' }, String(r.SHATKODU || ''))),
         el('td', { class: 'dim', style: 'font-family:ui-monospace,monospace;font-size:12px' }, String(r.SGUZERGAHKODU || '')),
         el('td', {}, String(r.SKAPINUMARA || '')),
@@ -1821,6 +1832,7 @@ async function populerGetir() {
   try {
     const d = await api(`/api/populer/${ymd}?limit=${lim}`);
     out.innerHTML = '';
+    if (d.stale) out.append(info('İBB kaynağına şu anda ulaşılamıyor; aynı sorgunun kayıtlı sonucu gösteriliyor.'));
     out.append(el('div', { class: 'card' },
       el('h2', {}, `Popüler Hatlar — ${d.tarih}`),
       el('div', { class: 'stats' },
@@ -2788,14 +2800,16 @@ $('#rotaBtn')?.addEventListener('click', async () => {
   }
 });
 
-const yazilacakMetinler = ["Gerçek zamanlı.", "Canlı veri.", "İstanbul ulaşımı.", "Hep yanınızda."];
+const _nativeKabuk = Boolean(window.__kactaNativeApp) ||
+  (new URLSearchParams(location.search).has('native') && window.innerWidth < 900);
+const yazilacakMetinler = ['Gerçek zamanlı.', 'Canlı veri.', 'İstanbul ulaşımı.', 'Hep yanınızda.'];
 let metinIndex = 0;
 let harfIndex = 0;
 let siliniyor = false;
 const typeEl = document.getElementById('typewriterText');
 
 function daktiloYaz() {
-  if (!typeEl) return;
+  if (_nativeKabuk || !typeEl) return;
   const mevcutMetin = yazilacakMetinler[metinIndex];
   if (siliniyor) {
     typeEl.textContent = mevcutMetin.substring(0, harfIndex - 1);
@@ -2804,17 +2818,17 @@ function daktiloYaz() {
       siliniyor = false;
       metinIndex = (metinIndex + 1) % yazilacakMetinler.length;
       setTimeout(daktiloYaz, 500);
-    } else { setTimeout(daktiloYaz, 40); }
+    } else setTimeout(daktiloYaz, 40);
   } else {
     typeEl.textContent = mevcutMetin.substring(0, harfIndex + 1);
     harfIndex++;
     if (harfIndex === mevcutMetin.length) {
       siliniyor = true;
       setTimeout(daktiloYaz, 2500);
-    } else { setTimeout(daktiloYaz, 100); }
+    } else setTimeout(daktiloYaz, 100);
   }
 }
-if (typeEl) setTimeout(daktiloYaz, 500);
+if (!_nativeKabuk && typeEl) setTimeout(daktiloYaz, 500);
 
 $('#yakinBtn')?.addEventListener('click', () => {
   const btn = $('#yakinBtn');

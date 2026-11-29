@@ -7,9 +7,44 @@ node_modules/
 .wrangler/
 .dev.vars
 
+# Yerel backend ve geliştirme dosyaları
+server.js
+dashboard.js
+node-server.js
+worker.mjs
+outbound.js
+relay-worker.js
+relay/
+kactakalkar-proxy/
+ai/
+data/
+test/
+test-hash.js
+wrangler.toml
+Dockerfile
+docker-compose.yml
+package.json
+package-lock.json
+node.exe
+node-portable/
+Baslat.bat
+130e.html
+agent.md
+.env.example
+readme.md
+
 cache/
 *.log
 npm-debug.log*
 
 .DS_Store
 Thumbs.db
+
+.dockerignore
+
+# Android/Flutter generated files
+**/build/
+**/.gradle/
+**/local.properties
+flutter_app/.dart_tool/
+flutter_app/.idea/

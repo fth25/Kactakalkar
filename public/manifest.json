@@ -1,7 +1,7 @@
 {
   "id": "/?kaynak=pwa",
-  "name": "kactakalkar · İstanbul Canlı Ulaşım",
-  "short_name": "kactakalkar",
+  "name": "KaçtaKalkar · İstanbul Canlı Ulaşım",
+  "short_name": "KaçtaKalkar",
   "description": "İstanbul toplu taşıması için canlı araç konumu, durak varışları, hat ve sefer bilgisi. Bağımsız açık kaynak proje.",
   "start_url": "/?kaynak=pwa",
   "scope": "/",
