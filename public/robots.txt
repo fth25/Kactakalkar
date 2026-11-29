@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://kactakalkar.fth25.workers.dev/sitemap.xml
