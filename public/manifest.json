@@ -53,10 +53,24 @@
       "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml" }]
     },
     {
-      "name": "Popüler Hatlar",
-      "short_name": "Popüler",
-      "description": "Günün en çok kullanılan hatları",
-      "url": "/?tab=populer",
+      "name": "Rota Oluştur",
+      "short_name": "Rota",
+      "description": "Toplu taşıma rotası oluştur",
+      "url": "/?tab=rota",
+      "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+    },
+    {
+      "name": "Metro Rota",
+      "short_name": "Metro",
+      "description": "Metro, Marmaray ve Metrobüs rotası oluştur",
+      "url": "/?tab=metro",
+      "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+    },
+    {
+      "name": "Yakındaki İETT Durakları",
+      "short_name": "Yakınım",
+      "description": "Konumuna yakın İETT duraklarını bul",
+      "url": "/?tab=yakin",
       "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml" }]
     }
   ]

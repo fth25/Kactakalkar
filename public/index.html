@@ -31,21 +31,6 @@
 <meta name="twitter:image" content="https://kactakalkar.fth25.workers.dev/og-image.png" />
 <meta name="twitter:image:alt" content="kactakalkar — İstanbul için canlı toplu taşıma" />
 <meta name="format-detection" content="telephone=no" />
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebApplication",
-  "name": "kactakalkar",
-  "url": "https://kactakalkar.fth25.workers.dev/",
-  "image": "https://kactakalkar.fth25.workers.dev/og-image.png",
-  "description": "İstanbul toplu taşıması için durak varışları, hat ve sefer saatleri, canlı araç konumu. Bağımsız açık kaynak proje; İETT/İBB resmî hizmeti değildir.",
-  "applicationCategory": "TravelApplication",
-  "operatingSystem": "Web",
-  "inLanguage": "tr-TR",
-  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "TRY" },
-  "author": { "@type": "Person", "name": "fth25", "url": "https://github.com/fth25" }
-}
-</script>
 <meta name="apple-mobile-web-app-title" content="kactakalkar" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -54,7 +39,7 @@
 <link rel="icon" type="image/svg+xml" href="icon.svg" />
 <link rel="apple-touch-icon" href="icon.svg" />
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-<link rel="stylesheet" href="style.css?v=28" />
+<link rel="stylesheet" href="style.css?v=45" />
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://unpkg.com/leaflet-polylinedecorator@1.6.0/dist/leaflet.polylineDecorator.js"></script>
 <script>
@@ -132,7 +117,7 @@
   </section>
 
   <div class="menu-grid" id="menuGrid">
-    <div class="menu-card" data-git="yakin">
+    <div class="menu-card" data-git="yakin" role="button" tabindex="0">
       <div class="ic" style="background: linear-gradient(135deg, #16a34a, #4ea1ff);">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M12 21s-7-6.5-7-12a7 7 0 1 1 14 0c0 5.5-7 12-7 12z"/>
@@ -140,8 +125,8 @@
         </svg>
       </div>
       <div class="arrow">→</div>
-      <h3>Yakınımdaki Duraklar</h3>
-      <p>Konumunu kullanarak 600 metre çevrendeki durakları listele.</p>
+      <h3>Yakındaki İETT Durakları</h3>
+      <p>Konumunu kullanarak 600 metre çevrendeki İETT duraklarını listele.</p>
     </div>
 
     <div class="menu-card" data-git="durak">
@@ -191,7 +176,7 @@
         </svg>
       </div>
       <div class="arrow">→</div>
-      <h3>Seçili Hatta Canlı Araç Görüntüleme</h3>
+      <h3>Canlı Filo</h3>
       <p>Belirli bir hatta şu an yolda olan araçları Görüntüleme</p>
     </div>
 
@@ -234,18 +219,32 @@
       <p>Geçmiş bir günün tüm seferleri, durum ve kapı bilgisiyle sefer arama</p>
     </div>
 
-    <div class="menu-card" data-git="populer">
+    <div class="menu-card" data-git="metro" role="button" tabindex="0">
       <div class="ic">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M4 20h16"/>
-          <rect x="6" y="12" width="3" height="6"/>
-          <rect x="11" y="8" width="3" height="10"/>
-          <rect x="16" y="4" width="3" height="14"/>
+          <rect x="5" y="3" width="14" height="14" rx="5"/>
+          <path d="M8 8h8M8 12h8M8 17l-2 4M16 17l2 4"/>
+          <circle cx="8.5" cy="15" r=".8" fill="currentColor"/>
+          <circle cx="15.5" cy="15" r=".8" fill="currentColor"/>
         </svg>
       </div>
       <div class="arrow">→</div>
-      <h3>Günlük En Çok Kullanılan Hatlar</h3>
-      <p>Seçili günün en çok kullanılan 50 hattı.</p>
+      <h3>Metro</h3>
+      <p>Metro, Marmaray ve Metrobüs için en hızlı aktarmalı rotayı bul.</p>
+    </div>
+
+    <div class="menu-card" data-git="metrobus" role="button" tabindex="0">
+      <div class="ic">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="4" y="3" width="16" height="16" rx="4"/>
+          <path d="M7 8h10M7 12h10M8 19l-2 2M16 19l2 2"/>
+          <circle cx="8" cy="16" r=".8" fill="currentColor"/>
+          <circle cx="16" cy="16" r=".8" fill="currentColor"/>
+        </svg>
+      </div>
+      <div class="arrow">→</div>
+      <h3>Metrobüs</h3>
+      <p>Durakları haritada bul, hat ve canlı varış bilgilerini gör.</p>
     </div>
   </div>
 </section>
@@ -255,7 +254,7 @@
   <section id="tab-yolculuk" class="gizli">
     <div id="yolculukGecmis"></div>
     <div class="menu-grid" style="margin-top: 10px;">
-      <div class="menu-card" data-git="yakin">
+      <div class="menu-card" data-git="yakin" role="button" tabindex="0">
         <div class="ic" style="background: linear-gradient(135deg, #16a34a, #4ea1ff);">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M12 21s-7-6.5-7-12a7 7 0 1 1 14 0c0 5.5-7 12-7 12z"/>
@@ -263,8 +262,8 @@
           </svg>
         </div>
         <div class="arrow">→</div>
-        <h3>Yakınımdaki Duraklar</h3>
-        <p>Konumunu kullanarak 600 metre çevrendeki durakları listele.</p>
+        <h3>Yakındaki İETT Durakları</h3>
+        <p>Konumunu kullanarak 600 metre çevrendeki İETT duraklarını listele.</p>
       </div>
       <div class="menu-card" data-git="durak">
         <div class="ic">
@@ -304,10 +303,13 @@
   </section>
 
   <section id="tab-yakin" class="gizli">
-    <div class="row">
-      <button id="yakinBtn" style="width:100%; padding: 16px; font-size: 15px;">📍 Konumumu Kullan ve Durakları Bul</button>
+    <div class="card yakin-kart">
+      <span class="eyebrow">İETT · KONUM</span>
+      <h2>Yakındaki duraklar</h2>
+      <p>600 metre çevrendeki İETT duraklarını bulmak için konum izni ver.</p>
+      <button id="yakinBtn" type="button">Konumumu bul</button>
+      <div id="yakinSonuc" aria-live="polite"></div>
     </div>
-    <div id="yakinSonuc"></div>
   </section>
 
   <section id="tab-rota" class="gizli">
@@ -398,6 +400,86 @@
       <button class="chip hizli-populer" data-gun="30">1 ay önce</button>
     </div>
     <div id="populerSonuc"></div>
+  </section>
+
+  <section id="tab-metro" class="gizli">
+    <div id="metroMenu">
+      <div class="metro-menu-heading">
+        <span class="eyebrow">İSTANBUL</span>
+        <h2>Metro</h2>
+        <p>Yolculuğunu planla, hatları ve durakları keşfet.</p>
+      </div>
+      <div class="metro-tools" aria-label="Metro özellikleri">
+        <button type="button" class="metro-tool-card" data-tool="route"><span class="metro-tool-icon" aria-hidden="true">↗</span><strong>Rota</strong><small>En uygun güzergâhı bul</small><span class="metro-tool-arrow" aria-hidden="true">→</span></button>
+        <button type="button" class="metro-tool-card" data-tool="lines"><span class="metro-tool-icon" aria-hidden="true">≡</span><strong>Hatlar</strong><small>Hatları ve durakları incele</small><span class="metro-tool-arrow" aria-hidden="true">→</span></button>
+        <button type="button" class="metro-tool-card" data-tool="nearby"><span class="metro-tool-icon" aria-hidden="true">◎</span><strong>Yakınım</strong><small>Yakındaki durakları keşfet</small><span class="metro-tool-arrow" aria-hidden="true">→</span></button>
+        <button type="button" class="metro-tool-card" data-tool="favorites"><span class="metro-tool-icon" aria-hidden="true">☆</span><strong>Favoriler</strong><small>Kaydettiğin rotalara ulaş</small><span class="metro-tool-arrow" aria-hidden="true">→</span></button>
+        <button type="button" class="metro-tool-card" data-tool="status"><span class="metro-tool-icon" aria-hidden="true">◷</span><strong>Durum</strong><small>Hat çalışma saatlerini gör</small><span class="metro-tool-arrow" aria-hidden="true">→</span></button>
+      </div>
+    </div>
+    <div id="metroRoutePanel" class="gizli">
+    <div class="card metro-search-card">
+      <div class="metro-search-heading">
+        <span class="metro-search-badge">M</span>
+        <div><h2>Metro rota planlayıcı</h2><p>Raylı sistem ve Metrobüs ağında durağını seç.</p></div>
+      </div>
+      <div class="metro-form">
+        <label>Başlangıç
+          <select id="metroFrom" aria-label="Başlangıç durağı"></select>
+        </label>
+        <button id="metroSwap" type="button" aria-label="Başlangıç ve varışı değiştir">⇅</button>
+        <label>Varış
+          <select id="metroTo" aria-label="Varış durağı"></select>
+        </label>
+      </div>
+      <div class="metro-mode" role="group" aria-label="Rota tercihi">
+        <button class="aktif" type="button" data-mode="fastest">En hızlı</button>
+        <button type="button" data-mode="least_transfer">En az aktarma</button>
+      </div>
+      <button id="metroFind" class="metro-find" type="button">Rotayı bul</button>
+      <div class="metro-recent" id="metroRecent"></div>
+    </div>
+    <div id="metroRouteTools">
+      <div id="metroMap" class="metro-map" aria-label="Metro rota haritası"></div>
+      <div id="routeResult" class="metro-result" aria-live="polite"></div>
+      <div class="metro-result-actions"><button id="metroSaveFavorite" type="button">☆ Rotayı favoriye ekle</button></div>
+      <p id="routeTimeNote" class="metro-note"></p>
+    </div>
+    </div>
+    <div id="metroFeature" class="metro-feature gizli"></div>
+  </section>
+
+  <section id="tab-metrobus" class="gizli">
+    <div class="metrobus-page-heading">
+      <span class="eyebrow">İSTANBUL TOPLU TAŞIMA</span>
+      <h2>Metrobüs</h2>
+      <p>Harita görünümü veya hat sorgulama ekranını seçin.</p>
+    </div>
+    <div id="metrobusFeatureMenu" class="metrobus-feature-menu" role="group" aria-label="Metrobüs özellikleri">
+      <button type="button" class="metrobus-feature-card" data-metrobus-view="map">
+        <span class="metrobus-feature-icon" aria-hidden="true">⌖</span>
+        <span class="metrobus-feature-copy"><strong>Harita Görünümü</strong><small>Metrobüs duraklarını haritada ve liste halinde keşfet.</small></span>
+        <span class="metrobus-feature-arrow" aria-hidden="true">→</span>
+      </button>
+      <button type="button" class="metrobus-feature-card" data-metrobus-view="lines">
+        <span class="metrobus-feature-icon" aria-hidden="true">⇄</span>
+        <span class="metrobus-feature-copy"><strong>Hat Sorgulama</strong><small>Hat bilgileri, güzergâh haritası ve sefer ayrıntılarını incele.</small></span>
+        <span class="metrobus-feature-arrow" aria-hidden="true">→</span>
+      </button>
+    </div>
+    <section id="metrobusMapPanel" class="metrobus-view gizli" aria-labelledby="metrobusMapTitle">
+      <button type="button" class="metrobus-view-back" data-view-back>← Metrobüs özellikleri</button>
+      <div class="metro-feature-head"><div><span class="eyebrow">DURAK HARİTASI</span><h2 id="metrobusMapTitle">Metrobüs durakları</h2><p>Haritadan veya listeden bir durağa dokunarak varış bilgilerine geçin.</p></div></div>
+      <div class="metrobus-layout"><div id="metrobusMap" class="metro-map" aria-label="Metrobüs durak haritası"></div><div id="metrobusStationList" class="metrobus-station-list" aria-label="Metrobüs durakları"></div></div>
+      <section id="metrobusArrivals" class="metrobus-arrivals" aria-live="polite"><div class="metro-empty">Canlı varışları görmek için haritadan veya listeden bir durak seçin.</div></section>
+    </section>
+    <section id="metrobusLinePanel" class="metrobus-view gizli" aria-labelledby="metrobusLineTitle">
+      <button type="button" class="metrobus-view-back" data-view-back>← Metrobüs özellikleri</button>
+      <div class="metro-feature-head"><div><span class="eyebrow">HATLAR</span><h2 id="metrobusLineTitle">Hat sorgula</h2><p>Uygulamadaki hat sorgusu gibi numara veya güzergâh adıyla arayın.</p></div></div>
+      <div class="metrobus-line-search"><input id="metrobusLineSearch" type="search" placeholder="Örn. 34AS veya Söğütlüçeşme" aria-label="Metrobüs hattı veya güzergâh ara"><button id="metrobusLineSearchButton" type="button">Ara</button></div>
+      <div id="metrobusLineResults" class="metrobus-line-results" aria-live="polite"></div>
+      <div id="metrobusRouteDetail"></div>
+    </section>
   </section>
 
   <section id="tab-ai" class="gizli">
@@ -504,13 +586,11 @@
 </nav>
 
 <script src="dev.js?v=4"></script>
-<script src="app.js?v=112"></script>
+<script src="app.js?v=132"></script>
 <script>
 (function () {
   const qs = (s) => document.querySelector(s);
   const nativeKabuk = Boolean(window.__kactaNativeApp || new URLSearchParams(location.search).has('native'));
-  // `?native=1` masaüstü testlerinde de kullanılabiliyor; yalnızca dar
-  // WebView'larda mobil kabuğu aç, böylece PC sitesi mobil CSS'e düşmesin.
   const mobilePwa = Boolean(window.__kactaNativeApp) ||
     (nativeKabuk && window.innerWidth < 900) ||
     window.matchMedia('(max-width: 850px)').matches ||
@@ -524,9 +604,42 @@
   panel?.addEventListener('click', (e) => { if (e.target === panel) close(); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
   qs('#ayarTema')?.addEventListener('click', () => qs('#temaBtn')?.click());
-  const hour = new Date().getHours();
-  const greeting = hour >= 5 && hour < 12 ? 'Günaydın! Bugün yolun açık olsun.' : hour < 18 ? 'Tünaydın! Nasıl gidiyor?' : hour < 22 ? 'İyi akşamlar! Yolculuğun rahat geçsin.' : 'İyi geceler! Güvenli yolculuklar.';
-  const greetingEl = qs('#selamMesaji'); if (greetingEl) greetingEl.textContent = greeting;
+  const greetingEl = qs('#selamMesaji');
+  if (greetingEl) {
+    const istanbulClock = new Intl.DateTimeFormat('en-GB', {
+      timeZone: 'Europe/Istanbul',
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+      hourCycle: 'h23'
+    });
+    let greetingTimer;
+    const updateGreeting = () => {
+      const now = new Date();
+      const parts = Object.fromEntries(istanbulClock.formatToParts(now).map(({ type, value }) => [type, value]));
+      const hour = Number(parts.hour);
+      const minute = Number(parts.minute);
+      const second = Number(parts.second);
+      greetingEl.textContent = hour >= 5 && hour < 12
+        ? 'Günaydın! Bugün yolun açık olsun.'
+        : hour >= 12 && hour < 18
+          ? 'Tünaydın! Nasıl gidiyor?'
+          : hour >= 18 && hour < 22
+            ? 'İyi akşamlar! Yolculuğun rahat geçsin.'
+            : 'İyi geceler! Güvenli yolculuklar.';
+      greetingTimer = window.setTimeout(
+        updateGreeting,
+        (60 - minute) * 60_000 - second * 1_000 - now.getMilliseconds()
+      );
+    };
+    updateGreeting();
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) {
+        window.clearTimeout(greetingTimer);
+        updateGreeting();
+      }
+    });
+  }
   const trafikEtkin = mobilePwa;
   if (!trafikEtkin) return;
   const traffic = qs('#trafikOzeti');

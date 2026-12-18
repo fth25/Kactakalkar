@@ -1,9 +1,10 @@
-const CACHE_VERSION = 'kactakalkar-72';
+const CACHE_VERSION = 'kactakalkar-102';
 const STATIC_CACHE  = `${CACHE_VERSION}-static`;
-const API_CACHE     = `${CACHE_VERSION}-api`;
 
-const SHELL = ['/', '/index.html', '/app.js', '/style.css', '/manifest.json', '/dev.js'];
-const STATIC_ASSETS = [...SHELL, '/icon.svg', '/icon-maskable.svg'];
+const SCOPE_PATH = new URL(self.registration.scope).pathname;
+const scopedPath = path => `${SCOPE_PATH.replace(/\/$/, '')}${path}`;
+const APP_SHELL = [SCOPE_PATH, scopedPath('/index.html'), scopedPath('/app.js'), scopedPath('/style.css'), scopedPath('/manifest.json'), scopedPath('/dev.js')];
+const STATIC_ASSETS = [...APP_SHELL, scopedPath('/icon.svg'), scopedPath('/icon-maskable.svg')];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -17,7 +18,7 @@ self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys().then(keys =>
       Promise.all(
-        keys.filter(k => !k.startsWith(CACHE_VERSION)).map(k => caches.delete(k))
+        keys.filter(k => k.startsWith('kactakalkar-') && !k.startsWith(CACHE_VERSION)).map(k => caches.delete(k))
       )
     ).then(() => self.clients.claim())
   );
@@ -30,20 +31,19 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  // API: her zaman ağdan, hata olursa önbellekten
-  if (url.pathname.startsWith('/api/')) {
-    event.respondWith(networkFirst(req, API_CACHE, true));
-    return;
-  }
+  // Veri API'leri ve harita sunucuları servis çalışanından geçmez.
+  if (url.pathname.startsWith('/api/') || url.pathname.startsWith(scopedPath('/api/'))) return;
 
   // Uygulama kabuğu: önce ağ (yeni sürüm hemen gelsin), çevrimdışıysa önbellek
-  if (req.mode === 'navigate' || SHELL.includes(url.pathname)) {
+  if (APP_SHELL.includes(url.pathname) || req.mode === 'navigate') {
     event.respondWith(networkFirst(req, STATIC_CACHE, false));
     return;
   }
 
   // İkonlar gibi değişmeyen dosyalar: önce önbellek
-  event.respondWith(cacheFirst(req, STATIC_CACHE));
+  if (STATIC_ASSETS.includes(url.pathname)) {
+    event.respondWith(cacheFirst(req, STATIC_CACHE));
+  }
 });
 
 async function networkFirst(req, cacheName, jsonFallback) {
@@ -53,10 +53,10 @@ async function networkFirst(req, cacheName, jsonFallback) {
     if (res && res.ok) cache.put(req, res.clone()).catch(() => {});
     return res;
   } catch (err) {
-    const cached = await cache.match(req);
+    const cached = await cache.match(req, { ignoreSearch: true });
     if (cached) return cached;
     if (req.mode === 'navigate') {
-      const idx = await cache.match('/index.html');
+      const idx = await cache.match(scopedPath('/index.html')) || await cache.match(req);
       if (idx) return idx;
     }
     if (jsonFallback) {
@@ -79,7 +79,7 @@ async function cacheFirst(req, cacheName) {
     return res;
   } catch (err) {
     if (req.mode === 'navigate') {
-      const idx = await cache.match('/index.html');
+      const idx = await cache.match(scopedPath('/index.html')) || await cache.match(req);
       if (idx) return idx;
     }
     return new Response('Çevrimdışısın', { status: 503, statusText: 'Offline' });
